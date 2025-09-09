@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX</title>
+</head>
+<body>
+ <button onclick="load()">Click Me</button>
+<p id="demo"></p>
+
+<script>
+function load() {
+  fetch("https://jsonplaceholder.typicode.com/posts/1")
+    .then(res => res.json())
+    .then(data => document.getElementById("demo").innerHTML = data.title);
+}
+</script>
+<h2>Advantages of AJAX (in simple words)</h2>
+	<ul>
+		<li>1.	Faster – Only part of the page updates, not the whole page.</li>
+		<li>2.	Better user experience – Feels smoother, no page reload flicker.</li>
+		<li>3.	Real-time updates – Can fetch data from the server instantly.</li>
+		<li>4.	Less bandwidth – Transfers only necessary data, not the entire page.</li>
+		<li>5.	Interactive apps – Enables things like live search, chat, and instant validation.</li>
+	</ul>
+    <h2>Disadvantages of AJAX (in simple words)</h2>
+	<ul>
+		<li>1.	Security concerns – Can expose sensitive data if not implemented properly.</li>
+		<li>2.	Compatibility issues – Some older browsers may not support AJAX.</li>
+		<li>3.	Debugging challenges – Can be difficult to track down errors.</li>
+		<li>4.	Accessibility concerns – May not be accessible to users with disabilities.</li>
+		<li>5.	Performance issues – Can slow down page load times if not optimized.</li>
+	</ul>
+</body>
+</html>
+

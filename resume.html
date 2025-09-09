@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ralein Nova R L - Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .resume-container {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="25" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="25" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .name {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .title {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .contact-icon {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 0;
+        }
+
+        .sidebar {
+            background: #f8f9fa;
+            padding: 40px 30px;
+            border-right: 3px solid #667eea;
+        }
+
+        .content {
+            padding: 40px 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #667eea;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #764ba2;
+        }
+
+        .sidebar .section-title {
+            color: #495057;
+            border-bottom: 2px solid #495057;
+        }
+
+        .sidebar .section-title::after {
+            background: #667eea;
+        }
+
+        .summary {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .competencies {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .competency-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .check-icon {
+            width: 16px;
+            height: 16px;
+            fill: #28a745;
+        }
+
+        .experience-item, .project-item {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .experience-item:hover, .project-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .job-header, .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .job-title, .project-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .company, .project-subtitle {
+            font-size: 1rem;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .date {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .achievements {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .achievements li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .achievements li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-size: 0.8rem;
+        }
+
+        .tech-stack {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .tech-label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+        }
+
+        .tech-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-item {
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .skills-grid {
+            display: grid;
+            gap: 25px;
+        }
+
+        .skill-category {
+            margin-bottom: 20px;
+        }
+
+        .skill-category-title {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-item {
+            background: #e9ecef;
+            color: #495057;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .skill-item:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .education-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .degree {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .institution {
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .edu-details {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .certifications {
+            list-style: none;
+        }
+
+        .certifications li {
+            margin-bottom: 12px;
+            padding: 12px;
+            background: white;
+            border-radius: 6px;
+            border-left: 3px solid #28a745;
+            font-size: 0.9rem;
+        }
+
+        .languages {
+            display: grid;
+            gap: 15px;
+        }
+
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border-radius: 6px;
+        }
+
+        .language-name {
+            font-weight: 500;
+        }
+
+        .language-level {
+            background: #28a745;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        @media print {
+            body { background: white; }
+            .resume-container { box-shadow: none; margin: 0; }
+            .experience-item, .project-item { break-inside: avoid; }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                border-right: none;
+                border-bottom: 3px solid #667eea;
+            }
+            .name {
+                font-size: 2.2rem;
+            }
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .competencies {
+                grid-template-columns: 1fr;
+            }
+            .job-header, .project-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="name">RALEIN NOVA R L</h1>
+                <p class="title">Full-Stack Developer</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <svg class="contact-icon" viewBox="0 0 24 24">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                        +91 8903541901
+                    </div>
+                    <div class="contact-item">
+                        <svg class="contact-icon" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        raleinnova@gmail.com
+                    </div>
+                    <div class="contact-item">
+                        <svg class="contact-icon" viewBox="0 0 24 24">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                        </svg>
+                        LinkedIn
+                    </div>
+                    <div class="contact-item">
+                        <svg class="contact-icon" viewBox="0 0 24 24">
+                            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                        </svg>
+                        GitHub
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <section class="section">
+                    <h2 class="section-title">Technical Skills</h2>
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <h3 class="skill-category-title">Programming</h3>
+                            <div class="skill-items">
+                                <span class="skill-item">Java</span>
+                                <span class="skill-item">Python</span>
+                                <span class="skill-item">JavaScript</span>
+                                <span class="skill-item">TypeScript</span>
+                                <span class="skill-item">C</span>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-category">
+                            <h3 class="skill-category-title">Frontend</h3>
+                            <div class="skill-items">
+                                <span class="skill-item">React.js</span>
+                                <span class="skill-item">Next.js</span>
+                                <span class="skill-item">HTML5</span>
+                                <span class="skill-item">CSS3</span>
+                                <span class="skill-item">Bootstrap</span>
+                                <span class="skill-item">Tailwind CSS</span>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-category">
+                            <h3 class="skill-category-title">Backend</h3>
+                            <div class="skill-items">
+                                <span class="skill-item">Spring Boot</span>
+                                <span class="skill-item">Node.js</span>
+                                <span class="skill-item">Express.js</span>
+                                <span class="skill-item">Laravel</span>
+                                <span class="skill-item">REST APIs</span>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-category">
+                            <h3 class="skill-category-title">Database</h3>
+                            <div class="skill-items">
+                                <span class="skill-item">MySQL</span>
+                                <span class="skill-item">MongoDB</span>
+                                <span class="skill-item">CockroachDB</span>
+                                <span class="skill-item">Firebase</span>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-category">
+                            <h3 class="skill-category-title">Tools & Others</h3>
+                            <div class="skill-items">
+                                <span class="skill-item">Git</span>
+                                <span class="skill-item">GitHub</span>
+                                <span class="skill-item">n8n</span>
+                                <span class="skill-item">Streamlit</span>
+                                <span class="skill-item">Figma</span>
+                                <span class="skill-item">Photoshop</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Education</h2>
+                    <div class="education-item">
+                        <div class="degree">M.Tech Computer Science</div>
+                        <div class="institution">Sri Krishna College of Engineering</div>
+                        <div class="edu-details">CGPA: 7.8 | 2021-2026</div>
+                    </div>
+                    
+                    <div class="education-item">
+                        <div class="degree">Digital Media & Design</div>
+                        <div class="institution">MAAC Institute</div>
+                        <div class="edu-details">2023-2025</div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Certifications</h2>
+                    <ul class="certifications">
+                        <li>UI/UX Design Fundamentals – Coursera</li>
+                        <li>JavaScript – Meta (Coursera)</li>
+                        <li>Bootstrap & React – Coursera</li>
+                        <li>SAP Fundamentals – Coursera</li>
+                    </ul>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Languages</h2>
+                    <div class="languages">
+                        <div class="language-item">
+                            <span class="language-name">English</span>
+                            <span class="language-level">Fluent</span>
+                        </div>
+                        <div class="language-item">
+                            <span class="language-name">Tamil</span>
+                            <span class="language-level">Native</span>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+
+            <main class="content">
+                <section class="section">
+                    <h2 class="section-title">Professional Summary</h2>
+                    <p class="summary">
+                        Results-driven M.Tech Computer Science student with extensive experience in full-stack web development, programming, and digital media design. Proven expertise in problem-solving, project management, and delivering high-quality technical solutions. Demonstrated ability in teamwork, collaboration, and innovative thinking.
+                    </p>
+                    
+                    <div class="competencies">
+                        <div class="competency-item">
+                            <svg class="check-icon" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Problem-Solving & Creative Thinking
+                        </div>
+                        <div class="competency-item">
+                            <svg class="check-icon" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Project Management
+                        </div>
+                        <div class="competency-item">
+                            <svg class="check-icon" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Team Collaboration
+                        </div>
+                        <div class="competency-item">
+                            <svg class="check-icon" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Adaptability & Innovation
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Work Experience</h2>
+                    
+                    <div class="experience-item">
+                        <div class="job-header">
+                            <div>
+                                <div class="job-title">Full Stack Developer Intern</div>
+                                <div class="company">Bluekode Technologies</div>
+                            </div>
+                            <div class="date">June 2025 – Present</div>
+                        </div>
+                        <ul class="achievements">
+                            <li>Developed responsive web applications using MERN stack (MongoDB, Express.js, React.js, Node.js)</li>
+                            <li>Built and maintained RESTful APIs with full-stack CRUD operations for internal CMS</li>
+                            <li>Engineered secure microservices architecture using Spring Boot</li>
+                            <li>Implemented CI/CD pipelines using Git workflows and agile development</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <div class="tech-label">Technologies:</div>
+                            <div class="tech-items">
+                                <span class="tech-item">Spring Boot</span>
+                                <span class="tech-item">MongoDB</span>
+                                <span class="tech-item">React.js</span>
+                                <span class="tech-item">Node.js</span>
+                                <span class="tech-item">Git</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-header">
+                            <div>
+                                <div class="job-title">Full Stack Developer Intern</div>
+                                <div class="company">Pricol Pvt. Ltd., Coimbatore</div>
+                            </div>
+                            <div class="date">May 2025</div>
+                        </div>
+                        <ul class="achievements">
+                            <li>Developed responsive landing pages using Next.js and Tailwind CSS, achieving 25% bounce rate reduction</li>
+                            <li>Engineered dynamic form builder (Formcraft AI) for 10+ departments</li>
+                            <li>Created AI-powered Ticket Analyzer with 85% accuracy for 100+ support tickets</li>
+                            <li>Built real-time multiplayer Trivia App supporting 200+ concurrent users</li>
+                            <li>Implemented n8n automation reducing manual follow-ups by 50%</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <div class="tech-label">Technologies:</div>
+                            <div class="tech-items">
+                                <span class="tech-item">Next.js</span>
+                                <span class="tech-item">React.js</span>
+                                <span class="tech-item">Python</span>
+                                <span class="tech-item">Firebase</span>
+                                <span class="tech-item">Laravel</span>
+                                <span class="tech-item">n8n</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-header">
+                            <div>
+                                <div class="job-title">Hardware Technical Intern</div>
+                                <div class="company">Eye Plus Company</div>
+                            </div>
+                            <div class="date">May 2024</div>
+                        </div>
+                        <ul class="achievements">
+                            <li>Assembled and configured custom desktop systems with BIOS optimization</li>
+                            <li>Diagnosed laptop hardware faults, achieving 30% reduction in device downtime</li>
+                            <li>Conducted system performance tuning and thermal optimization</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Key Projects</h2>
+                    
+                    <div class="project-item">
+                        <div class="project-header">
+                            <div>
+                                <div class="project-title">LEVEL UP – AI Assistant for Students</div>
+                                <div class="project-subtitle">Full-Stack Application</div>
+                            </div>
+                        </div>
+                        <ul class="achievements">
+                            <li>Developed comprehensive student dashboard with note-taking, task management, and collaborative whiteboarding</li>
+                            <li>Integrated intelligent chatbot functionality for student assistance</li>
+                            <li>Implemented secure user authentication and real-time database synchronization</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <div class="tech-label">Technologies:</div>
+                            <div class="tech-items">
+                                <span class="tech-item">Next.js</span>
+                                <span class="tech-item">TypeScript</span>
+                                <span class="tech-item">Tailwind CSS</span>
+                                <span class="tech-item">CockroachDB</span>
+                                <span class="tech-item">Clerk Auth</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-header">
+                            <div>
+                                <div class="project-title">Focusflow – AI Note-Making App</div>
+                                <div class="project-subtitle">Productivity Application</div>
+                            </div>
+                        </div>
+                        <ul class="achievements">
+                            <li>Built intelligent note organization with AI-powered categorization and search</li>
+                            <li>Implemented voice-to-text and text-to-speech features for accessibility</li>
+                            <li>Developed advanced search algorithms and cross-device synchronization</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <div class="tech-label">Technologies:</div>
+                            <div class="tech-items">
+                                <span class="tech-item">Next.js</span>
+                                <span class="tech-item">TypeScript</span>
+                                <span class="tech-item">Convex DB</span>
+                                <span class="tech-item">Kinde Auth</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-header">
+                            <div>
+                                <div class="project-title">Raleinex – E-commerce UI/UX Design</div>
+                                <div class="project-subtitle">Design Project</div>
+                            </div>
+                        </div>
+                        <ul class="achievements">
+                            <li>Designed comprehensive responsive UI prototypes for clothing brand platform</li>
+                            <li>Created detailed wireframes and high-fidelity interactive mockups</li>
+                            <li>Focused on user interaction flow optimization and conversion improvement</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <div class="tech-label">Tools:</div>
+                            <div class="tech-items">
+                                <span class="tech-item">Figma</span>
+                                <span class="tech-item">Adobe XD</span>
+                                <span class="tech-item">Photoshop</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ignite 2025 - Web Design</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --menu-bg: #003366;
+        }
+
+        body.dark {
+            --bg-color: #121212;
+            --text-color: #f5f5f5;
+            --menu-bg: #222222;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        header {
+            background-size: cover;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 1px 1px 4px black;
+        }
+
+        nav {
+            background-color: var(--menu-bg);
+            padding: 10px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 200px;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+
+        .sidebar ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .sidebar li {
+            margin-bottom: 10px;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .responsive {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border-radius: 10px;
+        }
+
+        button {
+            margin: 10px;
+            padding: 10px 15px;
+            background-color: #444;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #666;
+        }
+    </style>
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+        }
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Ignite 2025 - Technical Symposium</h1>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Events</a>
+        <a href="#">Register</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <button onclick="toggleTheme()">Switch Theme</button>
+
+    <div class="container">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="#">Overview</a></li>
+                <li><a href="#">Schedule</a></li>
+                <li><a href="#">Speakers</a></li>
+                <li><a href="#">Sponsors</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <h2>Welcome to Ignite 2025</h2>
+            <p>
+                Ignite 2025 is a premier technical symposium hosted by the Department of M.Tech CSE, focused on innovations in
+                AI, IoT, Cybersecurity, and Software Development.
+            </p>
+
+            <img class="responsive" src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1950&q=80" alt="Tech Event Banner">
+        </main>
+    </div>
+
+</body>
+
+</html>

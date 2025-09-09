@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Event Registration - Ignite 2025</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f9ff;
+            padding: 30px;
+            color: #333;
+        }
+
+        h2 {
+            text-align: center;
+            color: #003366;
+        }
+
+        form {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+        }
+
+        .valid {
+            border-color: green;
+        }
+
+        .invalid {
+            border-color: red;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #004999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Ignite 2025 - Student Registration</h2>
+
+    <form id="registrationForm">
+        <label for="fullName">Full Name:</label>
+        <input type="text" id="fullName" required>
+
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" required>
+
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" required>
+
+        <button type="submit">Register</button>
+
+        <div id="message"></div>
+    </form>
+
+    <script>
+        const fullName = document.getElementById('fullName');
+        const email = document.getElementById('email');
+        const phone = document.getElementById('phone');
+        const message = document.getElementById('message');
+        const form = document.getElementById('registrationForm');
+
+        // Real-time validation
+        fullName.addEventListener('input', () => {
+            if (fullName.value.length >= 3) {
+                fullName.classList.add('valid');
+                fullName.classList.remove('invalid');
+            } else {
+                fullName.classList.add('invalid');
+                fullName.classList.remove('valid');
+            }
+        });
+
+        email.addEventListener('input', () => {
+            if (email.value.includes('@') && email.value.includes('.')) {
+                email.classList.add('valid');
+                email.classList.remove('invalid');
+            } else {
+                email.classList.add('invalid');
+                email.classList.remove('valid');
+            }
+        });
+
+        phone.addEventListener('input', () => {
+            const regex = /^[6-9]\d{9}$/;
+            if (regex.test(phone.value)) {
+                phone.classList.add('valid');
+                phone.classList.remove('invalid');
+            } else {
+                phone.classList.add('invalid');
+                phone.classList.remove('valid');
+            }
+        });
+
+        // Form submit
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const nameValid = fullName.classList.contains('valid');
+            const emailValid = email.classList.contains('valid');
+            const phoneValid = phone.classList.contains('valid');
+
+            if (!nameValid || !emailValid || !phoneValid) {
+                message.style.color = 'red';
+                message.textContent = "Please correct the highlighted fields before submitting.";
+                return;
+            }
+
+            // Simulated AJAX call using fetch()
+            fetch('https://jsonplaceholder.typicode.com/posts/1')
+                .then(response => response.json())
+                .then(data => {
+                    message.style.color = 'green';
+                    message.innerHTML = `
+                        Registration Successful!<br>
+                        <strong>Name:</strong> ${fullName.value}<br>
+                        <strong>Email:</strong> ${email.value}<br>
+                        <strong>Phone:</strong> ${phone.value}
+                    `;
+                    form.reset();
+                    fullName.classList.remove('valid');
+                    email.classList.remove('valid');
+                    phone.classList.remove('valid');
+                })
+                .catch(error => {
+                    message.style.color = 'red';
+                    message.textContent = "Something went wrong. Please try again later.";
+                });
+        });
+    </script>
+
+</body>
+
+</html>

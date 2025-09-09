@@ -1,0 +1,43 @@
+9. Purpose of Media Query
+
+Media queries allow responsive web design by applying styles based on screen size. They ensure layouts adapt to mobile, tablet, and desktop screens.
+
+@media (max-width: 600px) {
+  body { font-size: 14px; }
+}
+
+10. Promise vs async/await
+	•	Promise uses .then() and .catch() for asynchronous handling
+	•	async/await provides a cleaner, synchronous-looking syntax but internally works with Promises.
+
+    🔹 Promise
+	Syntax: Uses .then() and .catch()
+    Readability:Can get messy with chaining
+    Error Handling:Handled with .catch()
+    Return Value: Always returns a Promise
+
+
+
+
+
+
+
+     async/await
+	Best Use Case: Running tasks in parallel (Promise.all)
+
+
+    🔹async/await
+
+	Syntax: Uses async + await + try/catch
+    ReadabilityLooks like normal step-by-step code
+    Error Handling:Handled with try...catch
+    Return Value: Always returns a Promise
+    Best Use Case: RRunning tasks one after another
+
+
+
+
+
+
+
+
